@@ -8,7 +8,7 @@ public class CustomerEntity : TableEntity
     }
 }
 
-static void Main(string[] args)
+void DoStuff()
 {
     CloudStorageAccount storageAccount = CloudStorageAccount.Parse("connection string");
     var tableClient = storageAccount.CreateCloudTableClient();
@@ -22,4 +22,5 @@ static void Main(string[] args)
     table.ExecuteBatch(bo);
     //or
     table.Execute(TableOperation.Insert(new CustomerEntity("Foo", "Bar")));
+}
 ```
