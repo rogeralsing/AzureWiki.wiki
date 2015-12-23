@@ -17,6 +17,8 @@ void DoStuff()
     TableBatchOperation bo = new TableBatchOperation();
     for (int i = 0; i < 100; i++)
     {
+        //partition key needs to be the same
+        //max 100 entities per batch
         bo.Add(TableOperation.Insert(new CustomerEntity("Foo", "Bar" + i)));
     }
     table.ExecuteBatch(bo);
