@@ -10,7 +10,7 @@ public class CustomerEntity : TableEntity
 
 void DoStuff()
 {
-    CloudStorageAccount storageAccount = CloudStorageAccount.Parse("connection string");
+    CloudStorageAccount storageAccount = CloudStorageAccount.Parse("connection string from portal");
     var tableClient = storageAccount.CreateCloudTableClient();
     var table = tableClient.GetTableReference("rogerlabbtable");
 
